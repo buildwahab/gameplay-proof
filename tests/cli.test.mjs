@@ -15,3 +15,5 @@ test('invalid arguments are errors',()=>{
   assert.equal(run().status,1);assert.equal(run('--unknown',config).status,1);
   assert.equal(run('--validate','missing-file.json').status,1);
 });
+
+test('packaged demo help delegates without launching a browser',()=>{const r=run('demo','--help');assert.equal(r.status,0,r.stderr);assert.match(r.stdout,/fixture/);});

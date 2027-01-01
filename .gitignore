@@ -4,3 +4,5 @@ results-*/
 .env.*
 *.mp4
 *.jpg
+
+*.tgz

@@ -1,4 +1,4 @@
-# Gameplay Proof · v0.0.4 alpha
+# Gameplay Proof · v0.0.5 alpha
 
 A tiny local CLI for browser-game creators: describe a route of normal browser
 inputs, capture the **real rendered viewport including the DOM HUD**, and
@@ -13,7 +13,7 @@ deterministic gameplay across arbitrary apps. No third-party game assets include
 Node 20+, FFmpeg / ffprobe on PATH, and Chromium. From this directory:
 
 ```sh
-npm install
+npm ci
 npx playwright install chromium
 npm test
 npm run doctor
@@ -25,6 +25,20 @@ system browser. Set `FFMPEG_PATH` or `FFPROBE_PATH` if needed.
 `SOFTWARE_WEBGL=1` optionally selects software rendering for locally tested
 games; it can be much slower than hardware. Windows PowerShell uses
 `$env:CHROME_PATH = 'C:\Program Files\Google\Chrome\Application\chrome.exe'`.
+
+## Install a local package (no npm publication)
+
+From a checkout, run `npm pack` and install the resulting tarball in a separate
+project using `npm install /path/to/gameplay-proof-0.0.5.tgz`. Then run:
+
+```sh
+npx gameplay-proof --help
+npx gameplay-proof doctor
+npx gameplay-proof demo
+```
+
+Install Chromium with `npx playwright install chromium` (or set `CHROME_PATH`)
+and have FFmpeg/ffprobe available first. No paid API, login or hosted service is required.
 
 ## Run the self-contained fixture
 
@@ -113,7 +127,7 @@ TYPECAST press with normal inputs, light rendering and deliberately accelerated 
 playback. It checks the fresh job, help dialog, running state, two impressions,
 completed cycle and export button availability. It neither seeks to the end nor
 claims that a print file was downloaded. It is a regression scenario, not a
-normal-speed promotional recording. Results: [TYPECAST workflow](../../actions/workflows/typecast.yml).
+normal-speed promotional recording. [TYPECAST run](https://github.com/buildwahab/gameplay-proof/actions/runs/53100702690): 8/8 interaction checkpoints, 29 encoded frames, zero page errors. The recording was timing-distorted, intentionally sampled at 1 fps, and the press ran at 2×; not normal-speed footage.
 
 ## Contributing
 

@@ -1,6 +1,6 @@
 {
   "name": "gameplay-proof",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "private": true,
   "type": "module",
   "description": "Scripted browser gameplay capture with observable checkpoint evidence",
@@ -17,5 +17,21 @@
   "dependencies": {
     "playwright": "1.62.1"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "bin": {
+    "gameplay-proof": "src/cli.mjs"
+  },
+  "files": [
+    "src/",
+    "examples/fixture.html",
+    "examples/fixture.json",
+    "examples/chimera-smoke.json",
+    "examples/typecast-smoke.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/buildwahab/gameplay-proof.git"
+  }
 }

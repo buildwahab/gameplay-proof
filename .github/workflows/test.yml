@@ -14,7 +14,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install
+      - run: npm ci
       - run: command -v ffmpeg && command -v ffprobe || (sudo apt-get update && sudo apt-get install -y ffmpeg)
       - run: |
           if command -v google-chrome >/dev/null; then
@@ -24,7 +24,13 @@ jobs:
           fi
       - run: npm run doctor
       - run: npm test
-      - run: npm run demo -- results-demo-ci
+      - name: Run demo from a clean tarball installation
+        run: |
+          npm pack
+          mkdir -p "$RUNNER_TEMP/proof-package"
+          npm install --prefix "$RUNNER_TEMP/proof-package" --ignore-scripts --no-audit --no-fund "$PWD/gameplay-proof-0.0.5.tgz"
+          "$RUNNER_TEMP/proof-package/node_modules/.bin/gameplay-proof" --help
+          "$RUNNER_TEMP/proof-package/node_modules/.bin/gameplay-proof" demo "$PWD/results-demo-ci"
       - run: npm run test:browser
         env:
           KEEP_TEST_OUTPUT: '1'
