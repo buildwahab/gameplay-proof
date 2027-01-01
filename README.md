@@ -141,6 +141,8 @@ completed cycle and export button availability. It neither seeks to the end nor
 claims that a print file was downloaded. It is a regression scenario, not a
 normal-speed promotional recording. [TYPECAST run](https://github.com/buildwahab/gameplay-proof/actions/runs/53100702690): 8/8 interaction checkpoints, 29 encoded frames, zero page errors. The recording was timing-distorted, intentionally sampled at 1 fps, and the press ran at 2×; not normal-speed footage.
 
+The [CROSSWIND flight smoke](https://github.com/buildwahab/gameplay-proof/actions/runs/53106803585) passed 9/9 interaction checks: actual flight start, climb, engine-loss diversion, camera-key viewport change, pause and resume, zero page errors. It encoded 10 frames at 640×360, 1 fps; software capture timing was distorted. This is a flight-phase smoke test, not proof of a full landing or normal-speed footage.
+
 ## Contributing
 
 Reproducible bug reports and small fixtures are welcome. Include your OS,

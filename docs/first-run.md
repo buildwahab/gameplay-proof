@@ -75,6 +75,7 @@ A failed checkpoint returns a non-zero exit status and keeps available evidence.
 Existing reproducible examples:
 - [TYPECAST](https://github.com/buildwahab/gameplay-proof/actions/runs/53100702690): 8/8 checks, actual two-color press completion, zero page errors. Accelerated playback and 1 fps regression evidence.
 - [CHIMERA](https://github.com/buildwahab/gameplay-proof/actions/runs/53089601655): 5/5 interaction checks including entry into flight. Timing was heavily distorted on software rendering.
+- [CROSSWIND](https://github.com/buildwahab/gameplay-proof/actions/runs/53106803585): 9/9 checks including actual climb, engine-failure diversion, camera input, pause and resume. Timing-distorted regression evidence, not a full landing.
 - [Fresh package install](https://github.com/buildwahab/gameplay-proof/actions/runs/53101250460): 23 tests and an actual fixture recording from a clean installation.
 
 These are maintainer-run tests, not external adoption. Report your own real results; do not count these examples as evidence of independent usage.

@@ -28,7 +28,8 @@
     "examples/chimera-smoke.json",
     "examples/typecast-smoke.json",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "examples/crosswind-smoke.json"
   ],
   "repository": {
     "type": "git",
