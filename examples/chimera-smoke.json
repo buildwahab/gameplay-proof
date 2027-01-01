@@ -1,0 +1,66 @@
+{
+  "url": "https://chimera-sunward.vercel.app/",
+  "width": 928,
+  "height": 560,
+  "fps": 4,
+  "frames": 36,
+  "clock": "realtime",
+  "ready": "body[data-ready=\"true\"] #explore",
+  "events": [
+    {
+      "frame": 2,
+      "action": "click",
+      "selector": "#edit"
+    },
+    {
+      "frame": 8,
+      "action": "click",
+      "selector": "#editGo"
+    },
+    {
+      "frame": 14,
+      "action": "press",
+      "key": "Space"
+    }
+  ],
+  "checks": [
+    {
+      "frame": 1,
+      "name": "render surface present",
+      "kind": "visible",
+      "selector": "canvas"
+    },
+    {
+      "frame": 6,
+      "name": "anatomy editor opened",
+      "kind": "visible",
+      "selector": "#editor"
+    },
+    {
+      "frame": 12,
+      "name": "travel HUD visible",
+      "kind": "visible",
+      "selector": "#travel"
+    },
+    {
+      "frame": 26,
+      "name": "entered flight mode",
+      "kind": "text-contains",
+      "selector": "#readout",
+      "equals": "Flight"
+    },
+    {
+      "frame": 34,
+      "name": "world view changed",
+      "kind": "region-change",
+      "compareFrame": 12,
+      "region": {
+        "x": 290,
+        "y": 150,
+        "width": 348,
+        "height": 256
+      },
+      "minChanged": 0.01
+    }
+  ]
+}

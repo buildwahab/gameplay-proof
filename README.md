@@ -55,8 +55,8 @@ Frames start at zero. Events are executed through normal mouse and keyboard
 input before each frame; checkpoint assertions run after a step.
 Supported input actions: `click` (CSS selector), `select` (selector/value),
 `down`, `up`, `press` (key), and `move` (viewport x/y).
-Checks support DOM visibility, hidden state, exact trimmed text and exact
-attribute value. Names must be unique. A `region-change` checkpoint detects a potentially frozen
+Checks support DOM visibility, hidden state, exact trimmed text, text substring
+(`text-contains`) and exact attribute value. Names must be unique. A `region-change` checkpoint detects a potentially frozen
 canvas by comparing the proportion of changed grayscale pixels in a selected
 viewport region against an earlier frame. For example:
 
@@ -79,10 +79,13 @@ Clock modes:
   advances with rAF; other clocks or timers may still be real-time.
 ## Validation status
 
-The 15 local automated tests cover validation, real FFmpeg encoding, run orchestration
+The local automated tests cover validation, real FFmpeg encoding, run orchestration
 with a stubbed browser, failure handling and escaped HTML. The separate browser
 integration test exercises the included fixture with real keyboard input and an
-intentionally failing checkpoint. Check GitHub Actions for current results.
+intentionally failing checkpoint. [GitHub Actions](../../actions) passed initial real Chromium integration.
+The separate CHIMERA sample runs against an existing public game without
+modifying its assets or state. It checks entry into flight, not a complete
+level or frame-rate guarantee.
 This does not guarantee compatibility or performance for arbitrary games.
 
 ## Contributing

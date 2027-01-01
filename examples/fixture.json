@@ -47,6 +47,13 @@
         "height": 68
       },
       "minChanged": 0.01
+    },
+    {
+      "frame": 56,
+      "name": "finish message",
+      "kind": "text-contains",
+      "selector": "#result",
+      "equals": "Checkpoint"
     }
   ]
 }

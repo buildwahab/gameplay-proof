@@ -14,7 +14,7 @@ function stubBrowser(jpeg, observed) {
   return async () => ({
     newPage: async () => ({
       setDefaultTimeout(){}, on(){}, goto:async()=>{},evaluate:async()=>{},
-      locator: () => ({isVisible:async()=>pushed}),
+      locator: () => ({isVisible:async()=>pushed,innerText:async()=>pushed?'Flight mode active':'Idle'}),
       keyboard:{press:async key=>{observed.push(key);pushed=true}},
       screenshot:async()=>jpeg,
     }),
@@ -38,7 +38,7 @@ test('capture orchestrates real encoder, checkpoints, JPEG evidence and HTML in 
     assert.match(await readFile(join(out,'report.html'),'utf8'),/FAIL/);
     assert.equal(JSON.parse(await readFile(join(out,'report.json'),'utf8')).video.streams[0].nb_read_frames,'3');
     await assert.rejects(()=>runCapture(spec,out,{launch:stubBrowser(jpeg,[])}));
-    const pass=await runCapture({...spec,evidence:false,checks:[spec.checks[1]]},join(dir,'pass'),{launch:stubBrowser(jpeg,[])});
+    const pass=await runCapture({...spec,evidence:false,checks:[spec.checks[1],{frame:2,name:'mode',kind:'text-contains',selector:'#result',equals:'Flight mode'}]},join(dir,'pass'),{launch:stubBrowser(jpeg,[])});
     assert.equal(pass.passed,true);assert.equal(pass.evidenceFiles,0);
   }finally{await rm(dir,{recursive:true,force:true})}
 });

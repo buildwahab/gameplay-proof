@@ -11,3 +11,5 @@ test('rejects URL credentials',()=>assert.throws(()=>validate({...base,url:'http
 test('rejects null input event',()=>assert.throws(()=>validate({...base,events:[null]})));
 test('rejects empty check selector',()=>assert.throws(()=>validate({...base,checks:[{frame:0,kind:'visible',name:'example',selector:' '}]})));
 test('rejects invalid evidence option',()=>assert.throws(()=>validate({...base,evidence:'yes'})));
+
+test('text-contains requires a string',()=>{const check={frame:1,name:'message',kind:'text-contains',selector:'#result'};assert.throws(()=>validate({...base,checks:[check]}));assert.equal(validate({...base,checks:[{...check,equals:'Checkpoint'}]}).checks.length,1);});

@@ -24,8 +24,8 @@ export function validate(raw) {
   }
   const names = new Set();
   for (const c of spec.checks) {
-    if (!c || typeof c !== 'object' || !validFrame(c.frame) || typeof c.name !== 'string' || !c.name || names.has(c.name) || !['visible','hidden','text','attribute','region-change'].includes(c.kind) || (c.kind !== 'region-change' && (typeof c.selector !== 'string' || !c.selector.trim()))) throw Error('Invalid or duplicate checkpoint');
-    if (['text','attribute'].includes(c.kind) && typeof c.equals !== 'string') throw Error('Checkpoint needs expected string');
+    if (!c || typeof c !== 'object' || !validFrame(c.frame) || typeof c.name !== 'string' || !c.name || names.has(c.name) || !['visible','hidden','text','text-contains','attribute','region-change'].includes(c.kind) || (c.kind !== 'region-change' && (typeof c.selector !== 'string' || !c.selector.trim()))) throw Error('Invalid or duplicate checkpoint');
+    if (['text','text-contains','attribute'].includes(c.kind) && typeof c.equals !== 'string') throw Error('Checkpoint needs expected string');
     if (c.kind === 'attribute' && (typeof c.attribute !== 'string' || !c.attribute.trim())) throw Error('Attribute checkpoint needs attribute name');
     if (c.kind === 'region-change') {
       const r=c.region;

@@ -19,11 +19,11 @@ async function checkpoint(page, c) {
     const locator = page.locator(c.selector);
     if (c.kind === 'visible') actual = await locator.isVisible();
     if (c.kind === 'hidden') actual = await locator.isHidden();
-    if (c.kind === 'text') actual = (await locator.innerText({timeout:3000})).trim();
+    if (c.kind === 'text' || c.kind === 'text-contains') actual = (await locator.innerText({timeout:3000})).trim();
     if (c.kind === 'attribute') actual = await locator.getAttribute(c.attribute,{timeout:3000});
   } catch (e) { error = e.message; }
   const expected = ['visible','hidden'].includes(c.kind) ? true : c.equals;
-  return { ...c, expected, actual: actual ?? null, passed: !error && actual === expected, ...(error ? {error} : {}) };
+  return { ...c, expected, actual: actual ?? null, passed: !error && (c.kind === 'text-contains' ? typeof actual === 'string' && actual.includes(expected) : actual === expected), ...(error ? {error} : {}) };
 }
 export async function runCapture(spec, out, {launch = opts => chromium.launch(opts)} = {}) {
   // No overwrites: both a passed and a failed test leave the evidence intact.
@@ -54,9 +54,10 @@ export async function runCapture(spec, out, {launch = opts => chromium.launch(op
         };
       });
     }
-    await page.goto(spec.url,{waitUntil:'load',timeout:45000});
+    const response = await page.goto(spec.url,{waitUntil:'load',timeout:90000});
+    if (response && !response.ok()) throw Error('Page returned HTTP '+response.status());
     if (spec.clock === 'raf') await page.evaluate(ms => window.__gameplayProofStep(ms),1000/spec.fps);
-    if (spec.ready) await page.locator(spec.ready).waitFor({state:'attached',timeout:45000});
+    if (spec.ready) await page.locator(spec.ready).waitFor({state:'attached',timeout:90000});
     await page.evaluate(() => document.fonts.ready);
     const interval = 1000/spec.fps;
     const step = () => spec.clock === 'raf' ? page.evaluate(ms => window.__gameplayProofStep(ms),interval)
