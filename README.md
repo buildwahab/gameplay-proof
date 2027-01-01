@@ -1,2 +1,92 @@
-# gameplay-proof
-Early alpha: browser gameplay capture with real HUD, H.264 video and checkpoint evidence. MIT licensed.
+# Gameplay Proof · v0.0.2 alpha
+
+A tiny local CLI for browser-game creators: describe a route of normal browser
+inputs, capture the **real rendered viewport including the DOM HUD**, and
+save a machine-readable report of observable checkpoints. It streams JPEG
+frames directly to FFmpeg rather than keeping a folder full of screenshots.
+
+An MIT-licensed early alpha. Not yet published on npm, and not a claim of
+deterministic gameplay across arbitrary apps. No third-party game assets included.
+
+## Requirements
+
+Node 20+, FFmpeg / ffprobe on PATH, and Chromium. From this directory:
+
+```sh
+npm install
+npx playwright install chromium
+npm test
+npm run doctor
+npm run test:browser
+```
+
+Set `CHROME_PATH` to an existing supported Chrome/Chromium executable if using a
+system browser. Set `FFMPEG_PATH` or `FFPROBE_PATH` if needed.
+`SOFTWARE_WEBGL=1` optionally selects software rendering for locally tested
+games; it can be much slower than hardware. Windows PowerShell uses
+`$env:CHROME_PATH = 'C:\Program Files\Google\Chrome\Application\chrome.exe'`.
+
+## Run the self-contained fixture
+
+In one terminal:
+
+```sh
+python -m http.server 28651 --bind 127.0.0.1 --directory examples
+```
+
+In a second terminal:
+
+```sh
+npm run capture -- examples/fixture.json results-fixture
+```
+
+A new output folder receives `gameplay.mp4` (silent H.264),
+`report.json`, `report.html` (open in any browser), and checkpoint JPEGs.
+The HTML report shows the actual and expected state, per-checkpoint stills,
+and the video together. Set `"evidence": false` to skip stills. The tool
+never writes a full frame dump. Existing folders cannot be overwritten. A failed checkpoint,
+page error, or incorrect frame count yields a non-zero exit code.
+The runner does not claim a game is complete merely because a clip exists.
+
+## Specification
+
+Required: `url` and `frames`. Default viewport 960×540, 12 fps.
+Frames start at zero. Events are executed through normal mouse and keyboard
+input before each frame; checkpoint assertions run after a step.
+Supported input actions: `click` (CSS selector), `select` (selector/value),
+`down`, `up`, `press` (key), and `move` (viewport x/y).
+Checks support DOM visibility, hidden state, exact trimmed text and exact
+attribute value. Names must be unique. A `region-change` checkpoint detects a potentially frozen
+canvas by comparing the proportion of changed grayscale pixels in a selected
+viewport region against an earlier frame. For example:
+
+```json
+{"frame": 56, "name": "track moved", "kind": "region-change",
+ "compareFrame": 2, "region": {"x": 0, "y": 208, "width": 640, "height": 68},
+ "minChanged": 0.01}
+```
+
+Region coordinates and sizes must be even. Pixels are downsampled to 64×64
+and counted as changed when grayscale intensity differs by at least 18/255.
+A changed region is only a motion smoke check: it does not establish a correct
+scene, successful interaction, or visual fidelity. Choose an area excluding
+animated UI or other unrelated motion. Pair with a DOM checkpoint.
+
+Clock modes:
+- `realtime`: wall-clock scheduling, records actual completion delay; if capture
+  can't keep up, encoded video timing can differ from gameplay timing.
+- `raf`: opt-in fixed requestAnimationFrame timestamps for an app whose scene
+  advances with rAF; other clocks or timers may still be real-time.
+## Validation status
+
+The 15 local automated tests cover validation, real FFmpeg encoding, run orchestration
+with a stubbed browser, failure handling and escaped HTML. The separate browser
+integration test exercises the included fixture with real keyboard input and an
+intentionally failing checkpoint. Check GitHub Actions for current results.
+This does not guarantee compatibility or performance for arbitrary games.
+
+## Contributing
+
+Reproducible bug reports and small fixtures are welcome. Include your OS,
+browser and FFmpeg versions, spec, expected result, and a minimal reproduction.
+Do not upload private sessions, secrets or copyrighted game assets.

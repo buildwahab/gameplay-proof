@@ -1,0 +1,52 @@
+{
+  "url": "http://127.0.0.1:28651/fixture.html",
+  "width": 640,
+  "height": 360,
+  "fps": 8,
+  "frames": 64,
+  "clock": "raf",
+  "events": [
+    {
+      "frame": 0,
+      "action": "click",
+      "selector": "#start"
+    },
+    {
+      "frame": 1,
+      "action": "down",
+      "key": "ArrowRight"
+    },
+    {
+      "frame": 56,
+      "action": "up",
+      "key": "ArrowRight"
+    }
+  ],
+  "checks": [
+    {
+      "frame": 0,
+      "name": "started",
+      "kind": "hidden",
+      "selector": "#start"
+    },
+    {
+      "frame": 56,
+      "name": "reached finish",
+      "kind": "visible",
+      "selector": "#result"
+    },
+    {
+      "frame": 56,
+      "name": "track pixels changed",
+      "kind": "region-change",
+      "compareFrame": 2,
+      "region": {
+        "x": 0,
+        "y": 208,
+        "width": 640,
+        "height": 68
+      },
+      "minChanged": 0.01
+    }
+  ]
+}
