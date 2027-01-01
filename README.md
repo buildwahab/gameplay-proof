@@ -30,6 +30,16 @@ games; it can be much slower than hardware. Windows PowerShell uses
 
 ## Install a local package (no npm publication)
 
+You can also install the verified alpha directly from GitHub in a separate Node project (no npm registry release):
+
+```sh
+npm install --save-dev https://github.com/buildwahab/gameplay-proof/archive/fb3043a5af44eed83c7bc593979059729dda9407.tar.gz
+npx playwright install chromium
+npx gameplay-proof demo
+```
+
+The package still has no registry publication. This URL pins the tested v0.0.5 source commit.
+
 From a checkout, run `npm pack` and install the resulting tarball in a separate
 project using `npm install /path/to/gameplay-proof-0.0.5.tgz`. Then run:
 

@@ -19,6 +19,19 @@ Open the printed report.html path in your browser. The fixture exercises normal 
 
 If Chromium is already installed, you can set CHROME_PATH to its executable instead of downloading another browser. See the README for PowerShell syntax. If FFmpeg is missing, install it from your OS package manager or the official distribution. No paid service or account is needed to capture a local game.
 
+### Optional: use the installed CLI rather than clone
+
+In a separate Node project, install the verified source directly from GitHub:
+
+```sh
+npm install --save-dev https://github.com/buildwahab/gameplay-proof/archive/fb3043a5af44eed83c7bc593979059729dda9407.tar.gz
+npx playwright install chromium
+npx gameplay-proof doctor
+npx gameplay-proof demo
+```
+
+Then use `npx gameplay-proof --validate my-game.json` and `npx gameplay-proof my-game.json results-my-game`. This installs a pinned public source revision, not a package from npm.
+
 ## 2. Try one real checkpoint in your game
 
 Run your own game as you normally do. Pick a control and a result that a person can actually see. For example, start a level, hold a movement key, and confirm the objective changes. Save a spec in your own directory. Replace the URL, CSS selectors, text, and frames in this example with your own values:
