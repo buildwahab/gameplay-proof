@@ -1,9 +1,9 @@
 <!doctype html><meta charset="utf-8"><title>Gameplay Proof fixture</title>
 <style>body{margin:0;background:#101827;color:#d8f3ef;font:18px system-ui;overflow:hidden}canvas{width:100vw;height:100vh}#hud{position:absolute;left:24px;top:24px;display:grid;gap:8px}button{font:inherit;padding:10px 18px;background:#84ece3;border:0;border-radius:8px}#result{font:700 28px system-ui;color:#86ffc5}</style>
-<canvas id="scene" width="640" height="360"></canvas><div id="hud"><div>GAMEPLAY PROOF / TEST TRACK</div><div id="distance">0 m</div><button id="start">Start</button><output id="result" hidden>Checkpoint passed</output></div>
+<canvas id="scene" width="640" height="360"></canvas><div id="hud"><div>GAMEPLAY PROOF / TEST TRACK</div><div id="distance">0 m</div><button id="start">Start</button><output id="delayed" hidden>Ready after delay</output><output id="result" hidden>Checkpoint passed</output></div>
 <script>
 const scene=document.querySelector('canvas'),ctx=scene.getContext('2d'), start=document.querySelector('#start'), dist=document.querySelector('#distance'),result=document.querySelector('#result');
-let x=40,active=false,right=false,last=0;start.onclick=()=>{active=true;start.hidden=true};
+let x=40,active=false,right=false,last=0;start.onclick=()=>{active=true;start.hidden=true;setTimeout(()=>document.querySelector('#delayed').hidden=false,800)};
 addEventListener('keydown',e=>{if(e.code==='ArrowRight')right=true});addEventListener('keyup',e=>{if(e.code==='ArrowRight')right=false});
 function frame(t){const dt=last?Math.min(0.15,(t-last)/1000):0;last=t;if(active&&right)x=Math.min(560,x+95*dt);ctx.fillStyle='#172839';ctx.fillRect(0,0,640,360);ctx.fillStyle='#1e5662';ctx.fillRect(0,208,640,68);
 ctx.strokeStyle='#54a7b7';ctx.setLineDash([12,14]);ctx.beginPath();ctx.moveTo(0,242);ctx.lineTo(640,242);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#eeb369';ctx.fillRect(510,185,8,92);ctx.fillStyle='#84ece3';ctx.beginPath();ctx.roundRect(x,225,36,25,6);ctx.fill();dist.textContent=Math.floor(x-40)+' m';if(x>=510)result.hidden=false;requestAnimationFrame(frame)}requestAnimationFrame(frame);

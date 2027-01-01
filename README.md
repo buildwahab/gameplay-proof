@@ -1,4 +1,4 @@
-# Gameplay Proof · v0.0.2 alpha
+# Gameplay Proof · v0.0.3 alpha
 
 A tiny local CLI for browser-game creators: describe a route of normal browser
 inputs, capture the **real rendered viewport including the DOM HUD**, and
@@ -53,7 +53,7 @@ The runner does not claim a game is complete merely because a clip exists.
 Required: `url` and `frames`. Default viewport 960×540, 12 fps.
 Frames start at zero. Events are executed through normal mouse and keyboard
 input before each frame; checkpoint assertions run after a step.
-Supported input actions: `click` (CSS selector), `select` (selector/value),
+Supported input actions: `wait-visible` (selector with optional `timeoutMs`), `click` (CSS selector), `select` (selector/value),
 `down`, `up`, `press` (key), and `move` (viewport x/y).
 Checks support DOM visibility, hidden state, exact trimmed text, text substring
 (`text-contains`) and exact attribute value. Names must be unique. A `region-change` checkpoint detects a potentially frozen
@@ -75,6 +75,12 @@ animated UI or other unrelated motion. Pair with a DOM checkpoint.
 Clock modes:
 - `realtime`: wall-clock scheduling, records actual completion delay; if capture
   can't keep up, encoded video timing can differ from gameplay timing.
+  Reports now include each screenshot completion timestamp, sampled span,
+  timing drift and a prominent warning when the video is temporally distorted.
+  Choose `"timingPolicy": "strict"` and `"maxTimingDriftMs": 250` if an
+  approximately normal-speed take is required; violations fail the command
+  while preserving the evidence. This cannot prove native game FPS, audio
+  sync, or unedited real-time gameplay; controlled-clock clips are labeled.
 - `raf`: opt-in fixed requestAnimationFrame timestamps for an app whose scene
   advances with rAF; other clocks or timers may still be real-time.
 ## Validation status
@@ -85,7 +91,11 @@ integration test exercises the included fixture with real keyboard input and an
 intentionally failing checkpoint. [GitHub Actions](../../actions) passed initial real Chromium integration.
 The separate CHIMERA sample runs against an existing public game without
 modifying its assets or state. It checks entry into flight, not a complete
-level or frame-rate guarantee.
+level or frame-rate guarantee. [First CHIMERA run](https://github.com/buildwahab/gameplay-proof/actions/runs/53089601655):
+5/5 checkpoints, 36 H.264 frames, zero page errors. At 928×560 and 4 fps,
+software rendering required 188 seconds for a 9-second output; timing
+was severely distorted. This is valid interaction evidence, not a
+normal-speed gameplay recording. Use hardware rendering for speed-sensitive work.
 This does not guarantee compatibility or performance for arbitrary games.
 
 ## Contributing

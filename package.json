@@ -1,6 +1,6 @@
 {
   "name": "gameplay-proof",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "private": true,
   "type": "module",
   "description": "Scripted browser gameplay capture with observable checkpoint evidence",

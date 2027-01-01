@@ -6,8 +6,10 @@ import { join } from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { reportHtml } from './report.mjs';
 import { grayRegion, changedFraction } from './visual.mjs';
+import { timingSummary } from './timing.mjs';
 
 async function input(page, e) {
+  if (e.action==='wait-visible') return page.locator(e.selector).waitFor({state:'visible',timeout:e.timeoutMs??12000});
   if (e.action === 'click') return page.locator(e.selector).click();
   if (e.action === 'select') return page.locator(e.selector).selectOption(e.value);
   if (e.action === 'move') return page.mouse.move(e.x,e.y);
@@ -69,7 +71,7 @@ export async function runCapture(spec, out, {launch = opts => chromium.launch(op
       encoder.once('close', code => resolve([code]));
     });
     const recordingStart = performance.now();
-    const due = [];
+    const samples = [];
     const visualBaselines = new Map();
     const visualChecks=spec.checks.filter(c=>c.kind==='region-change');
     for (let frame=0; frame<spec.frames; frame++) {
@@ -86,7 +88,7 @@ export async function runCapture(spec, out, {launch = opts => chromium.launch(op
       }
       if (streamError) throw streamError;
       const jpeg = await page.screenshot({type:'jpeg',quality:85,timeout:30000});
-      due.push(Math.max(0,performance.now()-recordingStart-frame*interval));
+      samples.push(performance.now()-recordingStart);
       for (const c of visualChecks.filter(c=>c.compareFrame===frame)) {
         visualBaselines.set(c.name,grayRegion(jpeg,c.region));
       }
@@ -108,7 +110,10 @@ export async function runCapture(spec, out, {launch = opts => chromium.launch(op
       if (!encoder.stdin.write(jpeg)) await Promise.race([once(encoder.stdin,'drain'), encoderExit.then(()=>{throw Error('Encoder exited early');})]);
       report.frames++;
     }
-    report.maximumFrameCompletionDelayMs = spec.clock==='realtime' ? Math.round(Math.max(...due)) : null;
+    report.timing = timingSummary(spec.clock,spec.fps,samples,spec.maxTimingDriftMs);
+    report.timingPolicy=spec.timingPolicy;
+    report.maximumFrameCompletionDelayMs=spec.clock==='realtime'?Math.round(Math.max(...samples.map((v,i)=>v-i*interval))):null;
+    if (report.timing.fidelity==='timing-distorted') report.warning='Frame capture fell outside timing tolerance. MP4 is NOT a normal-speed recording; inspect timestamps. This does not establish a game frame rate.';
     encoder.stdin.end();
     const [code] = await encoderExit;
     if (code !== 0) throw Error('FFmpeg exited with '+code);
@@ -117,6 +122,8 @@ export async function runCapture(spec, out, {launch = opts => chromium.launch(op
     report.videoBytes = (await stat(output)).size;
     report.passed = report.frames===spec.frames && Number(report.video.streams[0].nb_read_frames)===spec.frames &&
       report.checkpoints.length===spec.checks.length && report.checkpoints.every(c=>c.passed) && report.pageErrors.length===0;
+    report.checksPassed=report.passed;
+    if (spec.timingPolicy==='strict' && report.timing.withinTolerance!==true) report.passed=false;
   } catch(e) {
     report.error=e.message;
     if (encoder && encoder.exitCode===null) {encoder.stdin.destroy();encoder.kill('SIGTERM');await encoderExit?.catch(()=>{});}
