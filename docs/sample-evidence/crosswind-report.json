@@ -1,0 +1,168 @@
+{
+  "version": 1,
+  "source": "https://crosswind-kestrel.vercel.app/?quality=low",
+  "viewport": [
+    640,
+    360
+  ],
+  "fps": 1,
+  "requestedFrames": 10,
+  "frames": 10,
+  "clock": "realtime",
+  "checkpoints": [
+    {
+      "frame": 0,
+      "name": "title screen ready",
+      "kind": "visible",
+      "selector": "#home",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "evidence": "checkpoint-0000.jpg"
+    },
+    {
+      "frame": 0,
+      "name": "render surface present",
+      "kind": "visible",
+      "selector": "#world",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "evidence": "checkpoint-0000.jpg"
+    },
+    {
+      "frame": 1,
+      "name": "flight HUD visible",
+      "kind": "visible",
+      "selector": "#overlay",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "evidence": "checkpoint-0001.jpg"
+    },
+    {
+      "frame": 2,
+      "name": "climb phase observed",
+      "kind": "text-contains",
+      "selector": "#flight-caption",
+      "equals": "Climb ·",
+      "expected": "Climb ·",
+      "actual": "Climb · CLIMB · Keep the wings level over the headland",
+      "passed": true,
+      "evidence": "checkpoint-0002.jpg"
+    },
+    {
+      "frame": 3,
+      "name": "engine failure diversion phase",
+      "kind": "text-contains",
+      "selector": "#flight-caption",
+      "equals": "Divert to Lorn",
+      "expected": "Divert to Lorn",
+      "actual": "Divert to Lorn · TURN LEFT · Hold A to match the orange heading mark",
+      "passed": true,
+      "evidence": "checkpoint-0003.jpg"
+    },
+    {
+      "frame": 4,
+      "name": "viewport changed after camera key",
+      "kind": "region-change",
+      "compareFrame": 3,
+      "region": {
+        "x": 80,
+        "y": 44,
+        "width": 480,
+        "height": 268
+      },
+      "minChanged": 0.015,
+      "expected": 0.015,
+      "actual": 0.66259765625,
+      "passed": true,
+      "evidence": "checkpoint-0004.jpg"
+    },
+    {
+      "frame": 5,
+      "name": "pause dialog opened",
+      "kind": "visible",
+      "selector": "#dialog",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "evidence": "checkpoint-0005.jpg"
+    },
+    {
+      "frame": 6,
+      "name": "pause dialog dismissed",
+      "kind": "hidden",
+      "selector": "#dialog",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "evidence": "checkpoint-0006.jpg"
+    },
+    {
+      "frame": 6,
+      "name": "flight HUD restored",
+      "kind": "visible",
+      "selector": "#overlay",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "evidence": "checkpoint-0006.jpg"
+    }
+  ],
+  "pageErrors": [],
+  "passed": true,
+  "evidenceBytes": 282255,
+  "jpegBytes": 420682,
+  "timing": {
+    "clock": "realtime",
+    "nominalSeconds": 10,
+    "observedSampleSpanSeconds": 28.964733160999998,
+    "approximateObservedSeconds": 29.964733160999998,
+    "approximateSpeedRatio": 2.9964733161,
+    "maxDriftMs": 22451,
+    "minDriftMs": 0,
+    "toleranceMs": 2000,
+    "withinTolerance": false,
+    "fidelity": "timing-distorted",
+    "sampleCompletionMs": [
+      483,
+      1974,
+      11594,
+      25934,
+      26922,
+      27469,
+      27780,
+      28445,
+      28785,
+      29448
+    ]
+  },
+  "timingPolicy": "warn",
+  "maximumFrameCompletionDelayMs": 22934,
+  "warning": "Frame capture fell outside timing tolerance. MP4 is NOT a normal-speed recording; inspect timestamps. This does not establish a game frame rate.",
+  "video": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 640,
+        "height": 360,
+        "r_frame_rate": "1/1",
+        "nb_read_frames": "10",
+        "side_data_list": [
+          {}
+        ]
+      }
+    ],
+    "format": {
+      "duration": "10.000000"
+    }
+  },
+  "videoBytes": 442565,
+  "checksPassed": true,
+  "elapsedSeconds": 35.4,
+  "frameFilesOnDisk": 0,
+  "evidenceFiles": 7
+}

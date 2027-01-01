@@ -10,6 +10,8 @@ deterministic gameplay across arbitrary apps. No third-party game assets include
 
 **Trying Gameplay Proof on your own browser game?** Start with the [first-run guide](docs/first-run.md). Tell us where it helped or where you got stuck using the [feedback form](https://github.com/buildwahab/gameplay-proof/issues/new?template=first-run.yml). No star or follow required.
 
+**[See actual reports before installing](docs/sample-evidence/README.md)**: CROSSWIND's 9 verified checkpoints and a real TYPECAST final checkpoint still.
+
 ## Requirements
 
 Node 20+, FFmpeg / ffprobe on PATH, and Chromium. From this directory:

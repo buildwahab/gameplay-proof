@@ -2,6 +2,8 @@
 
 Gameplay Proof is an early MIT-licensed local CLI for a browser-game developer who wants one reproducible sequence of normal inputs, a video with the actual HUD, and pass/fail evidence. It does not require an account or telemetry, and does not upload the results. Test only an application you own or are authorized to test.
 
+[See actual reports before installing](sample-evidence/README.md), including CROSSWIND and a TYPECAST checkpoint still.
+
 ## 1. Check your setup
 
 You need Node 20+, FFmpeg and ffprobe available on PATH, and Chromium (or a supported installed Chrome). From a terminal:
