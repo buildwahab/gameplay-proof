@@ -65,7 +65,7 @@
       "frame": 0,
       "name": "render surface",
       "kind": "visible",
-      "selector": "canvas"
+      "selector": "canvas[data-engine]"
     },
     {
       "frame": 1,
