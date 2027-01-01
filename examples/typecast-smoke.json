@@ -1,0 +1,115 @@
+{
+  "url": "https://typecast-press.vercel.app/",
+  "width": 896,
+  "height": 560,
+  "fps": 1,
+  "frames": 29,
+  "clock": "realtime",
+  "timingPolicy": "warn",
+  "ready": "#run",
+  "events": [
+    {
+      "frame": 1,
+      "action": "click",
+      "selector": "#help"
+    },
+    {
+      "frame": 2,
+      "action": "select",
+      "selector": "#quality",
+      "value": "light"
+    },
+    {
+      "frame": 3,
+      "action": "click",
+      "selector": "#close"
+    },
+    {
+      "frame": 4,
+      "action": "click",
+      "selector": "#rate"
+    },
+    {
+      "frame": 4,
+      "action": "click",
+      "selector": "#rate"
+    },
+    {
+      "frame": 5,
+      "action": "click",
+      "selector": "#run"
+    },
+    {
+      "frame": 5,
+      "action": "wait-visible",
+      "selector": "#app[data-playing=true]",
+      "timeoutMs": 15000
+    },
+    {
+      "frame": 25,
+      "action": "wait-visible",
+      "selector": "#app[data-stage=done]",
+      "timeoutMs": 60000
+    }
+  ],
+  "checks": [
+    {
+      "frame": 0,
+      "name": "fresh job",
+      "kind": "attribute",
+      "selector": "#app",
+      "attribute": "data-impressions",
+      "equals": "0"
+    },
+    {
+      "frame": 0,
+      "name": "render surface",
+      "kind": "visible",
+      "selector": "canvas"
+    },
+    {
+      "frame": 1,
+      "name": "operating notes opened",
+      "kind": "visible",
+      "selector": "dialog"
+    },
+    {
+      "frame": 4,
+      "name": "accelerated playback selected",
+      "kind": "text",
+      "selector": "#rate",
+      "equals": "2×"
+    },
+    {
+      "frame": 5,
+      "name": "print cycle running",
+      "kind": "attribute",
+      "selector": "#app",
+      "attribute": "data-playing",
+      "equals": "true"
+    },
+    {
+      "frame": 25,
+      "name": "print completed",
+      "kind": "attribute",
+      "selector": "#app",
+      "attribute": "data-stage",
+      "equals": "done"
+    },
+    {
+      "frame": 25,
+      "name": "two impressions",
+      "kind": "attribute",
+      "selector": "#app",
+      "attribute": "data-impressions",
+      "equals": "2"
+    },
+    {
+      "frame": 25,
+      "name": "print export available",
+      "kind": "text",
+      "selector": "#run",
+      "equals": "Save print"
+    }
+  ]
+}

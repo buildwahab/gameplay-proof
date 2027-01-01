@@ -107,6 +107,14 @@ was severely distorted. This is valid interaction evidence, not a
 normal-speed gameplay recording. Use hardware rendering for speed-sensitive work.
 This does not guarantee compatibility or performance for arbitrary games.
 
+
+A second acceptance scenario (`examples/typecast-smoke.json`) exercises the public
+TYPECAST press with normal inputs, light rendering and deliberately accelerated 2×
+playback. It checks the fresh job, help dialog, running state, two impressions,
+completed cycle and export button availability. It neither seeks to the end nor
+claims that a print file was downloaded. It is a regression scenario, not a
+normal-speed promotional recording. Results: [TYPECAST workflow](../../actions/workflows/typecast.yml).
+
 ## Contributing
 
 Reproducible bug reports and small fixtures are welcome. Include your OS,
