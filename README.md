@@ -8,6 +8,8 @@ frames directly to FFmpeg rather than keeping a folder full of screenshots.
 An MIT-licensed early alpha. Not yet published on npm, and not a claim of
 deterministic gameplay across arbitrary apps. No third-party game assets included.
 
+**Trying Gameplay Proof on your own browser game?** Start with the [first-run guide](docs/first-run.md). Tell us where it helped or where you got stuck using the [feedback form](https://github.com/buildwahab/gameplay-proof/issues/new?template=first-run.yml). No star or follow required.
+
 ## Requirements
 
 Node 20+, FFmpeg / ffprobe on PATH, and Chromium. From this directory:

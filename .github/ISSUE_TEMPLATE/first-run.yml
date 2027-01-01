@@ -1,0 +1,53 @@
+name: First-run feedback
+description: Tell us what happened when you tried Gameplay Proof on a browser game.
+title: "[First run]: "
+body:
+  - type: markdown
+    attributes:
+      value: "First-run failures are welcome. Please do not post private URLs, credentials, personal data, or copyrighted media."
+  - type: dropdown
+    id: result
+    attributes:
+      label: Furthest step reached
+      options:
+        - Installation failed
+        - Doctor failed
+        - Demo failed
+        - Demo passed
+        - Tried my own game; check failed
+        - Tried my own game; checks passed
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: OS, Node, browser and FFmpeg versions
+      placeholder: Windows 11, Node 22, Chrome ..., FFmpeg ...
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: What were you trying to verify?
+      description: Briefly describe your own browser game or the included fixture. A public game link is optional.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What happened?
+      description: Include a sanitized error, report excerpt or minimal spec and the first thing that slowed you down.
+    validations:
+      required: true
+  - type: textarea
+    id: next
+    attributes:
+      label: Would this be useful in your actual workflow? What is missing?
+      description: Honest negative feedback is useful too.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Before posting
+      options:
+        - label: I removed private information, credentials and content I do not have permission to share.
+          required: true
