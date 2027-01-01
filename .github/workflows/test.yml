@@ -24,6 +24,7 @@ jobs:
           fi
       - run: npm run doctor
       - run: npm test
+      - run: npm run demo -- results-demo-ci
       - run: npm run test:browser
         env:
           KEEP_TEST_OUTPUT: '1'
@@ -31,5 +32,7 @@ jobs:
         if: always()
         with:
           name: browser-integration-evidence
-          path: /tmp/capture-browser-*/**/*
+          path: |
+            /tmp/capture-browser-*/**/*
+            results-demo-ci/**/*
           if-no-files-found: ignore

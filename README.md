@@ -1,4 +1,4 @@
-# Gameplay Proof · v0.0.3 alpha
+# Gameplay Proof · v0.0.4 alpha
 
 A tiny local CLI for browser-game creators: describe a route of normal browser
 inputs, capture the **real rendered viewport including the DOM HUD**, and
@@ -17,7 +17,7 @@ npm install
 npx playwright install chromium
 npm test
 npm run doctor
-npm run test:browser
+npm run demo
 ```
 
 Set `CHROME_PATH` to an existing supported Chrome/Chromium executable if using a
@@ -28,17 +28,26 @@ games; it can be much slower than hardware. Windows PowerShell uses
 
 ## Run the self-contained fixture
 
-In one terminal:
+Run a demonstration with one command, without a separate web server or Python:
 
 ```sh
-python -m http.server 28651 --bind 127.0.0.1 --directory examples
+npm run demo
+# Or choose a fresh directory:
+npm run demo -- results-fixture
 ```
 
-In a second terminal:
+The included fixture uses a temporary loopback server, shuts it down when the
+run finishes, and prints the path to the report. Its rAF clock is controlled;
+this is not a normal-speed recording benchmark. For your own already-served
+game, validate a JSON spec before launching the browser:
 
 ```sh
-npm run capture -- examples/fixture.json results-fixture
+npm run capture -- --validate my-game.json
+npm run capture -- my-game.json results-my-game
 ```
+
+Use `npm run capture -- --help` for usage and `npm run test:browser` for
+the integration test.
 
 A new output folder receives `gameplay.mp4` (silent H.264),
 `report.json`, `report.html` (open in any browser), and checkpoint JPEGs.
