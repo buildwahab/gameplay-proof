@@ -22,7 +22,7 @@
     {
       "frame": 2,
       "action": "wait-visible",
-      "selector": "#flight-caption:has-text(\"Climb\")",
+      "selector": "#flight-caption:text-matches(\"^Climb ·\")",
       "timeoutMs": 60000
     },
     {
@@ -83,7 +83,7 @@
       "name": "climb phase observed",
       "kind": "text-contains",
       "selector": "#flight-caption",
-      "equals": "Climb"
+      "equals": "Climb ·"
     },
     {
       "frame": 3,
