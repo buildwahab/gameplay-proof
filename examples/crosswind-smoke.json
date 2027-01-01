@@ -1,0 +1,127 @@
+{
+  "url": "https://crosswind-kestrel.vercel.app/?quality=low",
+  "width": 640,
+  "height": 360,
+  "fps": 1,
+  "frames": 10,
+  "clock": "realtime",
+  "timingPolicy": "warn",
+  "ready": "html[data-ready=true] #start",
+  "events": [
+    {
+      "frame": 1,
+      "action": "click",
+      "selector": "#start"
+    },
+    {
+      "frame": 1,
+      "action": "wait-visible",
+      "selector": "#overlay",
+      "timeoutMs": 15000
+    },
+    {
+      "frame": 2,
+      "action": "wait-visible",
+      "selector": "#flight-caption:has-text(\"Climb\")",
+      "timeoutMs": 60000
+    },
+    {
+      "frame": 3,
+      "action": "wait-visible",
+      "selector": "#flight-caption:has-text(\"Divert to Lorn\")",
+      "timeoutMs": 60000
+    },
+    {
+      "frame": 4,
+      "action": "press",
+      "key": "c"
+    },
+    {
+      "frame": 5,
+      "action": "press",
+      "key": "Escape"
+    },
+    {
+      "frame": 5,
+      "action": "wait-visible",
+      "selector": "#dialog",
+      "timeoutMs": 15000
+    },
+    {
+      "frame": 6,
+      "action": "click",
+      "selector": "#continue"
+    },
+    {
+      "frame": 6,
+      "action": "wait-visible",
+      "selector": "#overlay",
+      "timeoutMs": 15000
+    }
+  ],
+  "checks": [
+    {
+      "frame": 0,
+      "name": "title screen ready",
+      "kind": "visible",
+      "selector": "#home"
+    },
+    {
+      "frame": 0,
+      "name": "render surface present",
+      "kind": "visible",
+      "selector": "#world"
+    },
+    {
+      "frame": 1,
+      "name": "flight HUD visible",
+      "kind": "visible",
+      "selector": "#overlay"
+    },
+    {
+      "frame": 2,
+      "name": "climb phase observed",
+      "kind": "text-contains",
+      "selector": "#flight-caption",
+      "equals": "Climb"
+    },
+    {
+      "frame": 3,
+      "name": "engine failure diversion phase",
+      "kind": "text-contains",
+      "selector": "#flight-caption",
+      "equals": "Divert to Lorn"
+    },
+    {
+      "frame": 4,
+      "name": "viewport changed after camera key",
+      "kind": "region-change",
+      "compareFrame": 3,
+      "region": {
+        "x": 80,
+        "y": 44,
+        "width": 480,
+        "height": 268
+      },
+      "minChanged": 0.015
+    },
+    {
+      "frame": 5,
+      "name": "pause dialog opened",
+      "kind": "visible",
+      "selector": "#dialog"
+    },
+    {
+      "frame": 6,
+      "name": "pause dialog dismissed",
+      "kind": "hidden",
+      "selector": "#dialog"
+    },
+    {
+      "frame": 6,
+      "name": "flight HUD restored",
+      "kind": "visible",
+      "selector": "#overlay"
+    }
+  ]
+}

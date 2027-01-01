@@ -1,0 +1,40 @@
+name: CROSSWIND flight smoke
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/real-game.yml'
+      - 'examples/crosswind-smoke.json'
+permissions:
+  contents: read
+jobs:
+  crosswind:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install
+      - run: command -v ffmpeg && command -v ffprobe || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - run: |
+          if command -v google-chrome >/dev/null; then
+            echo "CHROME_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else
+            npx playwright install --with-deps chromium
+          fi
+      - run: npm run doctor
+        env:
+          SOFTWARE_WEBGL: '1'
+      - run: npm run capture -- examples/crosswind-smoke.json evidence-crosswind
+        env:
+          SOFTWARE_WEBGL: '1'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: crosswind-smoke-evidence
+          path: evidence-crosswind/
+          if-no-files-found: warn
+          retention-days: 14
